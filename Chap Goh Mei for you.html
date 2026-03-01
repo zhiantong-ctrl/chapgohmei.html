@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Orange</title>
+
+<style>
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(to bottom, #e6f7ff, #ffffff);
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+
+  #image-container {
+    width: 400px;
+    height: 300px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  #image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: opacity 0.6s ease-in-out;
+  }
+
+  .fade-out {
+    opacity: 0;
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+    color: #555;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="image-container">
+  <img id="current-image" src="https://uploads.onecompiler.io/44f284hxa/44ezmhz5g/orangeisthenewlove19_NSTfield_image_socialmedia.var_1550577345.jpg" alt="Orange Image">
+  <div class="hint">Click on it 🍊</div>
+</div>
+
+<script>
+  const images = [
+    "https://uploads.onecompiler.io/44f284hxa/44ezmhz5g/orangeisthenewlove19_NSTfield_image_socialmedia.var_1550577345.jpg",
+        "https://uploads.onecompiler.io/44f284hxa/44ezmhz5g/ChatGPT%20Image%20Mar%201,%202026,%2004_13_30%20PM.png",
+    "https://uploads.onecompiler.io/44f284hxa/44ezmhz5g/ChatGPT%20Image%20Mar%201,%202026,%2004_15_50%20PM.png",
+    "https://uploads.onecompiler.io/44f284hxa/44ezmhz5g/ChatGPT%20Image%20Mar%201,%202026,%2004_24_16%20PM.png",
+    "https://uploads.onecompiler.io/44f284hxa/44ezmhz5g/ChatGPT%20Image%20Mar%201,%202026,%2004_31_13%20PM.png"
+  ];
+
+  let currentIndex = 0;
+  const image = document.getElementById("current-image");
+
+  document.getElementById("image-container").addEventListener("click", () => {
+    image.classList.add("fade-out");
+
+    setTimeout(() => {
+      currentIndex = (currentIndex + 1) % images.length;
+      image.src = images[currentIndex];
+      image.classList.remove("fade-out");
+    }, 600);
+  });
+</script>
+
+</body>
+</html>
